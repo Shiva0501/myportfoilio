@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sivakumar Reddy Kamuri - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #141414;
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 25% 25%, rgba(229, 9, 20, 0.2), transparent 40%),
+                  radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1), transparent 40%);
+      animation: floatBg 12s infinite alternate;
+      z-index: -1;
+    }
+    @keyframes floatBg {
+      0% { transform: translate(0,0); }
+      100% { transform: translate(50px, -50px); }
+    }
+
+    .netflix-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .netflix-logo {
+      color: #e50914;
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: -2px;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .nav-link:hover {
+      color: #e50914;
+    }
+
+    .user-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .user-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8%;
+      margin-top: 70px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      max-width: 800px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #e50914;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-right: 15px;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #f40612;
+      transform: scale(1.05);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .categories {
+      padding: 60px 40px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      margin: 20px 0 15px;
+      padding-left: 10px;
+      border-left: 4px solid #e50914;
+    }
+
+    .row {
+      display: flex;
+      overflow-x: auto;
+      padding: 10px 0;
+      gap: 15px;
+    }
+    .row::-webkit-scrollbar { display: none; }
+
+    .card {
+      min-width: 220px;
+      height: 130px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: scale(1.1);
+      z-index: 10;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      padding: 10px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s;
+    }
+
+    .modal-content {
+      background: #1c1c1c;
+      padding: 40px;
+      border-radius: 8px;
+      max-width: 700px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    .modal h2 {
+      color: #e50914;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .modal p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .skill {
+      background: #333;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .skill:hover {
+      background: #e50914;
+      color: #fff;
+      box-shadow: 0 0 10px #e50914;
+    }
+
+    .contact {
+      padding: 60px 40px;
+      background: #1c1c1c;
+      text-align: center;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    .contact h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #e50914;
+    }
+    .contact-info {
+      margin: 15px 0;
+      font-size: 1.1rem;
+    }
+    .contact-info a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .contact-info a:hover {
+      color: #e50914;
+    }
+
+    .footer {
+      padding: 40px;
+      text-align: center;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .modal-content { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="netflix-header">
+    <div class="netflix-logo">SKR</div>
+    <div class="user-actions">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#roles" class="nav-link">Expertise</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <div class="user-icon">
+        <img src="img.jpg" alt="Profile">
+      </div>
+    </div>
+  </div>
+
+  <div class="hero" id="home">
+    <h1>SIVA KUMAR REDDY KAMURI</h1>
+    <p>An enthusiastic and hands-on Computer Science student with a strong interest in cybersecurity, data analysis, and practical problem-solving. I learn by building, experimenting, and contributing—focused on real-world impact over perfection.</p>
+    <div>
+      <a href="#roles" class="btn">View Expertise</a>
+      <a href="#contact" class="btn btn-outline">Contact</a>
+    </div>
+  </div>
+
+  <div class="categories" id="roles">
+    <h2 class="category-title">Technical Expertise</h2>
+    <div class="row">
+      <div class="card" data-role="cybersecurity">
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80" alt="Cybersecurity">
+        <div class="card-overlay">Cybersecurity</div>
+      </div>
+      <div class="card" data-role="ai">
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80" alt="AI/ML">
+        <div class="card-overlay">AI/ML Developer</div>
+      </div>
+      <div class="card" data-role="analyst">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Data Analyst">
+        <div class="card-overlay">Data Analyst</div>
+      </div>
+      <div class="card" data-role="web">
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=600&q=80" alt="Web Development">
+        <div class="card-overlay">Web Developer</div>
+      </div>
+      <div class="card" data-role="backend">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Backend">
+        <div class="card-overlay">Backend Developer</div>
+      </div>
+    </div>
+
+    <h2 class="category-title">Projects</h2>
+    <div class="row">
+      <div class="card" data-project="ids">
+        <img src="https://images.unsplash.com/photo-1550751827-b0376388c3b5?auto=format&fit=crop&w=600&q=80" alt="Intrusion Detection">
+        <div class="card-overlay">Intrusion Detection System</div>
+      </div>
+      <div class="card" data-project="phishing">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80" alt="Phishing Detection">
+        <div class="card-overlay">Phishing URL Detector</div>
+      </div>
+      <div class="card" data-project="ransomware">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80" alt="Ransomware Analysis">
+        <div class="card-overlay">Ransomware Behavior Analysis</div>
+      </div>
+      <div class="card" data-project="iot">
+        <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80" alt="IoT Security">
+        <div class="card-overlay">IoT Threat Simulation</div>
+      </div>
+      <div class="card" data-project="networkmap">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Network Mapping">
+        <div class="card-overlay">Network Mapping Tool</div>
+      </div>
+      <div class="card" data-project="loganalyzer">
+        <img src="https://images.unsplash.com/photo-1607323189148-6f3f4d3e1a3a?auto=format&fit=crop&w=600&q=80" alt="Log Analyzer">
+        <div class="card-overlay">Security Log Analyzer</div>
+      </div>
+      <div class="card" data-project="vulnscanner">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Vulnerability Scanner">
+        <div class="card-overlay">Basic Vuln Scanner</div>
+      </div>
+      <div class="card" data-project="dashboard">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Dashboard">
+        <div class="card-overlay">Cyber Dashboard</div>
+      </div>
+    </div>
+
+    <h2 class="category-title">Hobbies & Interests</h2>
+    <div class="row">
+      <div class="card" data-hobby="competitive">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="Competitive Programming">
+        <div class="card-overlay">Competitive Programming</div>
+      </div>
+      <div class="card" data-hobby="cricket">
+        <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80" alt="Cricket">
+        <div class="card-overlay">Cricket</div>
+      </div>
+      <div class="card" data-hobby="opensource">
+        <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=600&q=80" alt="Open Source">
+        <div class="card-overlay">Open Source Contributions</div>
+      </div>
+      <div class="card" data-hobby="hackathon">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Hackathons">
+        <div class="card-overlay">Hackathons</div>
+      </div>
+    </div>
+
+    <h2 class="category-title">Education & Background</h2>
+    <div class="row">
+      <div class="card" data-education="btech">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80" alt="B.Tech">
+        <div class="card-overlay">B.Tech in CS (AI & ML)</div>
+      </div>
+      <div class="card" data-education="school">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Schooling">
+        <div class="card-overlay">Schooling (X & XII)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact" id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-info"><i class="fas fa-phone"></i> <a href="tel:+918712282404">+91 8712282404</a></div>
+    <div class="contact-info"><i class="fas fa-envelope"></i> <a href="mailto:sivakumarreddykamuri@gmail.com">sivakumarreddykamuri@gmail.com</a></div>
+    <div class="contact-info"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/kamurisiva-kumar-reddy-aab87327a" target="_blank">LinkedIn Profile</a></div>
+    <div class="contact-info"><i class="fab fa-github"></i> <a href="https://github.com/Shiva0501" target="_blank">GitHub Profile</a></div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Sivakumar Reddy Kamuri. All Rights Reserved.</p>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const roleData = {
+      cybersecurity: {
+        title: 'Cybersecurity Specialist',
+        description: 'Focused on identifying vulnerabilities, penetration testing, and building ML-driven threat detection systems to protect digital assets.',
+        skills: ['Penetration Testing', 'SIEM', 'Wireshark', 'Nmap', 'Burp Suite', 'Metasploit', 'Snort', 'Network Security', 'REST API Security']
+      },
+      ai: {
+        title: 'AI/ML Developer',
+        description: 'Enthusiastic about machine learning and artificial intelligence, working on projects involving predictive models and data-driven solutions.',
+        skills: ['Python', 'Machine Learning', 'Deep Learning', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy', 'Data Preprocessing', 'Model Training']
+      },
+      analyst: {
+        title: 'Data Analyst',
+        description: 'Skilled in analyzing data, creating visualizations, and extracting meaningful insights to support decision-making processes.',
+        skills: ['Python', 'SQL', 'Excel', 'Power BI', 'Tableau', 'Data Visualization', 'Statistical Analysis', 'Pandas', 'Matplotlib', 'Seaborn']
+      },
+      web: {
+        title: 'Web Developer',
+        description: 'Creating responsive and user-friendly websites using modern web technologies and frameworks.',
+        skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Bootstrap', 'Responsive Design', 'DOM Manipulation', 'jQuery', 'Git']
+      },
+      backend: {
+        title: 'Backend Developer',
+        description: 'Building robust server-side applications and APIs with focus on performance and security.',
+        skills: ['Node.js', 'Express.js', 'Python', 'Django', 'Flask', 'SQL', 'MongoDB', 'REST APIs', 'Authentication', 'Database Design']
+      }
+    };
+
+    const projectData = {
+      ids: {
+        title: 'Intrusion Detection System',
+        description: 'An ML-based intrusion detection system trained on Wireshark packet captures to identify malicious network traffic in real time.',
+        technologies: ['Python', 'Scikit-learn', 'Pandas', 'Wireshark', 'Flask'],
+        highlights: [
+          'Achieved 90% detection accuracy on test dataset',
+          'Real-time alerting via lightweight web dashboard',
+          'Used supervised learning with labeled network traffic',
+          'Integrated preprocessing pipeline for live packet analysis'
+        ],
+        duration: '2 months',
+        teamSize: 'Individual Project'
+      },
+      phishing: {
+        title: 'Phishing Website Detection',
+        description: 'A Flask-based web application that classifies URLs as phishing or legitimate using machine learning models.',
+        technologies: ['Flask', 'Scikit-learn', 'Python', 'HTML', 'CSS'],
+        highlights: [
+          '93% classification accuracy using lexical and host-based features',
+          'User-friendly interface for real-time URL testing',
+          'Trained on public phishing datasets (PhishStorm, etc.)',
+          'Deployed locally with potential for cloud scaling'
+        ],
+        duration: '6 weeks',
+        teamSize: 'Individual Project'
+      },
+      ransomware: {
+        title: 'Ransomware File Behavior Analysis',
+        description: 'Analyzed ransomware execution logs to detect abnormal file encryption patterns using machine learning.',
+        technologies: ['Python', 'Pandas', 'Scikit-learn', 'Log Analysis'],
+        highlights: [
+          'Detected ransomware with 88% accuracy based on file I/O behavior',
+          'Simulated ransomware in isolated VM environment',
+          'Extracted behavioral features like file rename rate, entropy changes',
+          'Built confusion matrix and evaluation metrics for model validation'
+        ],
+        duration: '1.5 months',
+        teamSize: 'Individual Project'
+      },
+      iot: {
+        title: 'IoT Security Threat Simulation',
+        description: 'Simulated DoS and spoofing attacks on an MQTT-based IoT network and applied anomaly detection to identify threats.',
+        technologies: ['MQTT', 'Python', 'Scikit-learn', 'Wireshark', 'Linux'],
+        highlights: [
+          'Reduced false positives by 30% using custom anomaly thresholds',
+          'Simulated smart home IoT environment with sensors and broker',
+          'Captured and labeled attack vs. normal traffic',
+          'Demonstrated feasibility of lightweight ML for edge security'
+        ],
+        duration: '2 months',
+        teamSize: 'Team of 2'
+      },
+      networkmap: {
+        title: 'Network Mapping & Recon Tool',
+        description: 'A Python script using Nmap to scan and visualize active hosts, open ports, and services in a local network.',
+        technologies: ['Python', 'Nmap', 'Scapy', 'NetworkX'],
+        highlights: [
+          'Automated discovery of live hosts and open ports',
+          'Generated network topology graph',
+          'Used for educational penetration testing',
+          'Helps understand network layout and potential entry points'
+        ],
+        duration: '3 weeks',
+        teamSize: 'Individual Project'
+      },
+      loganalyzer: {
+        title: 'Security Log Analyzer',
+        description: 'A tool to parse and analyze system and firewall logs for suspicious activities using regex and anomaly scoring.',
+        technologies: ['Python', 'Regex', 'Pandas', 'Matplotlib'],
+        highlights: [
+          'Detected repeated failed login attempts',
+          'Flagged unusual outbound connections',
+          'Visualized log trends over time',
+          'Designed for small-scale infrastructure monitoring'
+        ],
+        duration: '1 month',
+        teamSize: 'Individual Project'
+      },
+      vulnscanner: {
+        title: 'Basic Vulnerability Scanner',
+        description: 'A lightweight scanner to check for common misconfigurations and outdated software versions.',
+        technologies: ['Python', 'Requests', 'BeautifulSoup', 'CVE databases'],
+        highlights: [
+          'Checks for outdated web server versions',
+          'Validates SSL/TLS configurations',
+          'Reports missing security headers',
+          'Educational tool for understanding CVEs'
+        ],
+        duration: '3 weeks',
+        teamSize: 'Individual Project'
+      },
+      dashboard: {
+        title: 'Cybersecurity Monitoring Dashboard',
+        description: 'A Flask dashboard that aggregates outputs from various security tools into a unified view.',
+        technologies: ['Flask', 'Chart.js', 'Python', 'HTML/CSS'],
+        highlights: [
+          'Displays live threat alerts from IDS',
+          'Shows phishing detection results',
+          'Visualizes network scan summaries',
+          'Designed with modularity for future expansion'
+        ],
+        duration: '1 month',
+        teamSize: 'Individual Project'
+      }
+    };
+
+    const hobbyData = {
+      competitive: {
+        title: 'Competitive Programming',
+        description: 'Regularly solve problems on coding platforms to sharpen logic and algorithmic thinking.',
+        platforms: ['LeetCode', 'HackerRank', 'CodeChef'],
+        achievements: [
+          'Solved 100+ problems across platforms',
+          'Participate in weekly contests to stay sharp',
+          'Focus on data structures and efficient solutions'
+        ]
+      },
+      cricket: {
+        title: 'Cricket',
+        description: 'Passionate cricket player who enjoys both playing and watching the game.',
+        highlights: [
+          'Played in college-level matches',
+          'All-rounder with batting and bowling experience',
+          'Team player with strong communication skills'
+        ]
+      },
+      opensource: {
+        title: 'Open Source Contributions',
+        description: 'Learning from and contributing to open-source projects on GitHub.',
+        contributions: [
+          'Fixed documentation issues and minor bugs',
+          'Explored security-focused repositories',
+          'Plan to contribute more as skills grow'
+        ]
+      },
+      hackathon: {
+        title: 'Hackathons',
+        description: 'Enjoy building quick prototypes and collaborating under time pressure.',
+        achievements: [
+          'Secured Top-15 in university cybersecurity hackathon',
+          'Built a threat analytics dashboard in 24 hours',
+          'Value teamwork, creativity, and execution'
+        ]
+      }
+    };
+
+    const educationData = {
+      btech: {
+        title: 'B.Tech in Computer Science (AI & ML)',
+        institution: 'Vellore Institute of Technology, Chennai',
+        duration: '2022 – 2026 (Expected)',
+        details: 'CGPA: 7.6/10<br>Relevant Coursework: Data Structures, Cybersecurity Fundamentals, Machine Learning, Network Security, Database Systems',
+        note: 'Balancing academics with hands-on projects and hackathons to build practical skills.'
+      },
+      school: {
+        title: 'Schooling',
+        details: `
+          <strong>X (2020)</strong>: Sri Chaitanya School, Kadapa – 97.3%<br>
+          <strong>XII - MPC (2022)</strong>: Sri Chaitanya Junior Kalashala, Hyderabad – 98.2%
+        `,
+        note: 'Strong foundation in mathematics and sciences, which sparked my interest in logical problem-solving and technology.'
+      }
+    };
+
+    function openModal(content) {
+      const modal = document.getElementById('modal');
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = content;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.querySelectorAll('[data-role]').forEach(card => {
+      card.addEventListener('click', function() {
+        const role = this.dataset.role;
+        const data = roleData[role];
+        const content = `
+          <h2>${data.title}</h2>
+          <p>${data.description}</p>
+          <h3 style="color: #e50914; margin-top: 20px;">Technical Skills</h3>
+          <div class="skill-list">
+            ${data.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+          </div>
+        `;
+        openModal(content);
+      });
+    });
+
+    document.querySelectorAll('[data-project]').forEach(card => {
+      card.addEventListener('click', function() {
+        const project = this.dataset.project;
+        const data = projectData[project];
+        const content = `
+          <h2>${data.title}</h2>
+          <p>${data.description}</p>
+          <div style="display: flex; gap: 30px; margin: 15px 0; font-size: 0.9rem; color: #aaa;">
+            <span><i class="fas fa-clock"></i> ${data.duration}</span>
+            <span><i class="fas fa-users"></i> ${data.teamSize}</span>
+          </div>
+          <h3 style="color: #e50914; margin-top: 20px;">Technologies Used</h3>
+          <div class="skill-list">
+            ${data.technologies.map(tech => `<span class="skill">${tech}</span>`).join('')}
+          </div>
+          <h3 style="color: #e50914; margin-top: 20px;">Key Highlights</h3>
+          <ul style="margin-left: 20px; line-height: 1.8;">
+            ${data.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
+          </ul>
+        `;
+        openModal(content);
+      });
+    });
+
+    document.querySelectorAll('[data-hobby]').forEach(card => {
+      card.addEventListener('click', function() {
+        const hobby = this.dataset.hobby;
+        const data = hobbyData[hobby];
+        let content = `
+          <h2>${data.title}</h2>
+          <p>${data.description}</p>
+        `;
+        
+        if (data.platforms) {
+          content += `
+            <h3 style="color: #e50914; margin-top: 20px;">Platforms</h3>
+            <div class="skill-list">
+              ${data.platforms.map(platform => `<span class="skill">${platform}</span>`).join('')}
+            </div>
+          `;
+        }
+        
+        if (data.achievements) {
+          content += `
+            <h3 style="color: #e50914; margin-top: 20px;">Highlights</h3>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+              ${data.achievements.map(achievement => `<li>${achievement}</li>`).join('')}
+            </ul>
+          `;
+        }
+        
+        if (data.highlights) {
+          content += `
+            <h3 style="color: #e50914; margin-top: 20px;">Highlights</h3>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+              ${data.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
+            </ul>
+          `;
+        }
+        
+        if (data.contributions) {
+          content += `
+            <h3 style="color: #e50914; margin-top: 20px;">Contributions</h3>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+              ${data.contributions.map(contribution => `<li>${contribution}</li>`).join('')}
+            </ul>
+          `;
+        }
+        
+        openModal(content);
+      });
+    });
+
+    document.querySelectorAll('[data-education]').forEach(card => {
+      card.addEventListener('click', function() {
+        const edu = this.dataset.education;
+        const data = educationData[edu];
+        const content = `
+          <h2>${data.title}</h2>
+          <p><strong>${data.institution || ''}</strong></p>
+          <p>${data.details}</p>
+          <p style="margin-top: 15px; font-style: italic; color: #ccc;">${data.note}</p>
+        `;
+        openModal(content);
+      });
+    });
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+  </script>
+</body>
+</html>
